@@ -4,9 +4,11 @@
   "description": "",
   "main": "index.js",
   "scripts": {
+    "check-type": "tsc --noEmit",
+    "dev": "watch ./src/server.ts",
+    "build": "tsc",
     "lint": "eslint 'index.js'",
     "prettier": "npx prettier src/**/*.ts --write",
-    "build": "npx tsc",
     "test": "jasmine"
   },
   "keywords": [],
