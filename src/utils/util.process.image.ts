@@ -2,11 +2,30 @@ import path from "node:path";
 import fs from "node:fs";
 import sharp from "sharp";
 
+export const validExtensions = [".jpg", ".jpeg", ".png", ".webp"];
 export const SOURCE_IMAGES_PATH = () => path.join(__dirname, "../../assets/images");
 
 export const PROCESSED_IMAGES_PATH = () => path.join(__dirname, "../../assets/thumb");
 
 export const UtilProcessImage = async (filename: string, width?: number, height?: number): Promise<string> => {
+  if (!filename) {
+    throw new Error("Filename is required");
+  }
+
+  const fileExtension = path.extname(filename).toLowerCase();
+  if (!validExtensions.includes(fileExtension)) {
+    throw new Error("Invalid file format. Supported formats: jpg, jpeg, png, webp");
+  }
+
+  if (width !== undefined && (isNaN(width) || width <= 0)) {
+    throw new Error('Width must be a positive number');
+  }
+
+  if (height !== undefined && (isNaN(height) || height <= 0)) {
+    throw new Error('Height must be a positive number');
+  }
+
+
   const sourcePath = path.join(SOURCE_IMAGES_PATH(), filename);
 
   console.log("sourcePath", sourcePath);
