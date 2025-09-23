@@ -1,6 +1,9 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 
 import express, { Request, Response, NextFunction } from "express";
+import path from "path";
+import { router } from "./modules/image.processing/image.processing.routes";
+import { imageProcessingBaseUrl } from "./common/BaseRoute.constants";
 
 const PORT = process.env.PORT || 3000;
 
@@ -8,8 +11,11 @@ const app = express();
 app.use(express.json());
 app.use(express.urlencoded());
 
-// App Routes
+app.use("/assets", express.static(path.join(__dirname, "../assets/images")));
 
+// App Routes
+console.log("imageProcessingBaseUrl", `http://localhost:${PORT}${imageProcessingBaseUrl}`);
+app.use(imageProcessingBaseUrl, router);
 // 404 middleware
 app.use((req: Request, res: Response, next: NextFunction) => {
   res.status(404).send("Not Found");
