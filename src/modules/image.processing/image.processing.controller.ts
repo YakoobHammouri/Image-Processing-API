@@ -1,7 +1,9 @@
+import path from "node:path";
+import fs from "node:fs";
 import { NextFunction, Request, Response } from "express";
 import { ImageQuery } from "./image.processing.types";
 import { StringObject } from "../../utils/util.types";
-import { UtilProcessImage } from "../../utils/util.proces.image";
+import { UtilProcessImage } from "../../utils/util.process.image";
 
 export class ImageProcessingController {
   public async ImageProcess(req: Request<StringObject, StringObject, ImageQuery>, res: Response, next: NextFunction) {
@@ -25,6 +27,28 @@ export class ImageProcessingController {
     } catch (error) {
       console.log("error from  Image Processing Controller", error);
       next(error);
+    }
+  }
+
+  public ClearCacheImages(req: Request, res: Response, next: NextFunction) {
+    try {
+      const cacheDir = path.join(__dirname, "../../../assets/thumb");
+
+      if (!fs.existsSync(cacheDir)) {
+        return;
+      }
+
+      const files = fs.readdirSync(cacheDir);
+
+      for (const file of files) {
+        const filePath = path.join(cacheDir, file);
+        fs.unlinkSync(filePath);
+        console.log(`Cleared cached file: ${file}`);
+      }
+
+      res.send();
+    } catch (error) {
+      console.error("Error clearing cache:", error);
     }
   }
 }
