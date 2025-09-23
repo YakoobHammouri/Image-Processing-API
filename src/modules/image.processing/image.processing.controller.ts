@@ -26,6 +26,7 @@ export class ImageProcessingController {
       res.sendFile(bufferProcessImage);
     } catch (error) {
       console.log("error from  Image Processing Controller", error);
+      res.status(400).send("Bad Request");
       next(error);
     }
   }
